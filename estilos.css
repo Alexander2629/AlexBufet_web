@@ -1,0 +1,578 @@
+:root {
+    --fondo-crema: #FAF6F0;
+    --blanco: #FFFFFF;
+    --terracota: #B84A27;
+    --terracota-oscuro: #92371A;
+    --verde-oliva: #3E563B;
+    --texto-oscuro: #2C2420;
+    --texto-suave: #635852;
+    --borde-suave: #E6DDD3;
+    /* Variables nuevas (v2) para poder tener modo oscuro */
+    --boton-fondo: #B84A27;
+    --texto-sobre-color: #FFFFFF;
+    --fondo-etiqueta: #EFE5D8;
+    --fondo-destacada: #FFFDF9;
+    --fondo-pie: #2C2420;
+    --sombra-tarjeta: 0 10px 30px rgba(44, 36, 32, 0.08);
+}
+
+/* ===== Modo oscuro (Bootstrap 5.3 color modes: data-bs-theme="dark") ===== */
+[data-bs-theme="dark"] {
+    --fondo-crema: #1B1613;
+    --blanco: #26201C;
+    --terracota: #F0916A;        /* más clara para que se lea sobre fondo oscuro */
+    --terracota-oscuro: #F6AE8F;
+    --boton-fondo: #B84A27;      /* los botones mantienen el terracota original */
+    --verde-oliva: #4F6E4B;
+    --texto-oscuro: #F4ECE4;
+    --texto-suave: #C7B9AD;
+    --borde-suave: #3B322C;
+    --fondo-etiqueta: #3A2A22;
+    --fondo-destacada: #2D231E;
+    --fondo-pie: #110D0B;
+    --sombra-tarjeta: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --bs-body-bg: #1B1613;
+    --bs-body-bg-rgb: 27, 22, 19;
+    --bs-secondary-bg: #26201C;
+}
+
+[data-bs-theme="dark"] .bg-body {
+    background-color: #211B18 !important;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* que el menú fijo no tape los títulos al saltar a una sección */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--fondo-crema);
+    color: var(--texto-oscuro);
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--texto-oscuro);
+}
+
+.texto-suave {
+    color: var(--texto-suave);
+}
+
+/* Barra superior */
+.navbar {
+    background-color: var(--blanco);
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--terracota);
+}
+
+/* Etiquetas y botones */
+.etiqueta-suave {
+    display: inline-block;
+    background-color: var(--fondo-etiqueta);
+    color: var(--terracota);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.btn-principal {
+    background-color: var(--boton-fondo);
+    color: var(--texto-sobre-color);
+    padding: 11px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.btn-principal:hover {
+    background-color: #92371A;
+    color: var(--texto-sobre-color);
+}
+
+.btn-secundario {
+    border: 2px solid var(--terracota);
+    color: var(--terracota);
+    padding: 9px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    background: transparent;
+}
+
+.btn-secundario:hover {
+    background-color: var(--boton-fondo);
+    border-color: var(--boton-fondo);
+    color: var(--texto-sobre-color);
+}
+
+.btn-whatsapp {
+    background-color: var(--verde-oliva);
+    color: var(--texto-sobre-color);
+    padding: 9px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-block;
+}
+
+.btn-whatsapp:hover {
+    opacity: 0.92;
+    color: var(--texto-sobre-color);
+}
+
+/* Tarjetas y precios */
+.caja-tarjeta {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde-suave);
+    border-radius: 14px;
+    padding: 24px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.caja-tarjeta.destacada {
+    border: 2px solid var(--terracota);
+    background-color: var(--fondo-destacada);
+    position: relative;
+}
+
+.precio {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--terracota);
+    margin: 10px 0;
+}
+
+/* Ubicación */
+.mapa {
+    width: 100%;
+    height: 320px;
+    border: 0;
+    border-radius: 14px;
+    background-color: var(--fondo-etiqueta);
+}
+
+.lista-horario {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+.lista-horario li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--borde-suave);
+}
+
+/* Enlaces de tabla y pie */
+table a {
+    color: var(--terracota);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+table a:hover {
+    text-decoration: underline;
+}
+
+.pie-pagina {
+    background-color: var(--fondo-pie);
+    color: #EFE8DF;
+}
+
+/* ===== Página de menú ===== */
+.encabezado-menu {
+    background-color: var(--fondo-crema);
+}
+
+.plato {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde-suave);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.plato img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+    background-color: #EFE5D8;
+}
+
+.plato-cuerpo {
+    padding: 16px 18px 18px;
+}
+
+.plato-cuerpo h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+}
+
+.plato-precio {
+    color: var(--terracota);
+    font-weight: 700;
+    white-space: nowrap;
+    margin-left: 10px;
+}
+
+.lista-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista-menu li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--borde-suave);
+}
+
+.lista-menu strong {
+    color: var(--terracota);
+    white-space: nowrap;
+}
+
+/* ===== Pie de página con redes ===== */
+.logo-pie {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.logo-pie span {
+    color: #E08A3C;
+}
+
+.titulo-pie {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.lista-contacto {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista-contacto li {
+    margin-bottom: 8px;
+}
+
+.lista-contacto i {
+    color: #E08A3C;
+    margin-right: 6px;
+}
+
+.pie-pagina a {
+    color: #EFE8DF;
+    text-decoration: none;
+}
+
+.pie-pagina a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+.redes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.redes a {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    transition: background-color 0.2s;
+}
+
+.redes a:hover {
+    background-color: var(--terracota);
+    text-decoration: none;
+}
+
+.linea-pie {
+    border-color: rgba(255, 255, 255, 0.15);
+    margin: 28px 0 16px;
+}
+
+/* Correo largo: que se parta en celular en vez de salirse de la pantalla */
+.lista-contacto a {
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================================
+   MEJORAS v2 (30-nov-2026): modo oscuro, estado abierto/cerrado,
+   animaciones, accesibilidad y registro de pedidos con totales
+   ===================================================================== */
+
+/* Accesibilidad: enlace "Saltar al contenido" visible solo con teclado */
+.saltar-contenido {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 2000;
+    background: var(--boton-fondo);
+    color: var(--texto-sobre-color);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.2s;
+}
+
+.saltar-contenido:focus {
+    top: 12px;
+    color: var(--texto-sobre-color);
+}
+
+/* Contorno visible al navegar con teclado (Tab) */
+a:focus-visible,
+button:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+    outline: 3px solid var(--terracota);
+    outline-offset: 2px;
+}
+
+/* Enlace activo del menú según la sección visible (Bootstrap Scrollspy) */
+.navbar .nav-link.active {
+    color: var(--terracota) !important;
+    font-weight: 700;
+}
+
+/* Botón de modo claro/oscuro */
+.btn-tema {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--borde-suave);
+    background: transparent;
+    color: var(--texto-oscuro);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-tema:hover {
+    background-color: var(--fondo-etiqueta);
+    transform: rotate(-15deg);
+}
+
+/* Portada con un degradado cálido de fondo */
+.portada {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(184, 74, 39, 0.10), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(62, 86, 59, 0.10), transparent 40%);
+}
+
+.foto-portada {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: cover;
+}
+
+/* Insignia "Abierto ahora / Cerrado ahora" (se actualiza con la hora de Managua) */
+.estado-local {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background-color: var(--fondo-etiqueta);
+    color: var(--texto-suave);
+}
+
+.estado-local::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.estado-local.abierto {
+    background-color: rgba(62, 86, 59, 0.15);
+    color: #2F6B3A;
+}
+
+.estado-local.abierto::before {
+    animation: latido 1.6s ease-in-out infinite;
+}
+
+.estado-local.cerrado {
+    background-color: rgba(184, 74, 39, 0.12);
+    color: var(--terracota);
+}
+
+[data-bs-theme="dark"] .estado-local.abierto {
+    color: #8FD19A;
+}
+
+@keyframes latido {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(1.4); }
+}
+
+/* Turno en curso resaltado en la tabla de horario */
+.lista-horario li.turno-actual {
+    color: var(--terracota);
+    font-weight: 700;
+}
+
+.lista-horario li.turno-actual span::after {
+    content: " · ahora";
+    font-size: 0.8rem;
+}
+
+/* Tarjetas: se elevan un poco al pasar el mouse */
+.caja-tarjeta:hover,
+.plato:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-tarjeta);
+}
+
+form.caja-tarjeta:hover {
+    transform: none;
+}
+
+.plato {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Insignia "Más pedido" en la tarifa destacada */
+.insignia-popular {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--boton-fondo);
+    color: var(--texto-sobre-color);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* Registro de pedidos: precios y tabla */
+.precio-chico {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--terracota);
+}
+
+.precio-tabla {
+    color: var(--terracota);
+    white-space: nowrap;
+}
+
+.caja-tarjeta .table {
+    --bs-table-bg: transparent;
+}
+
+.btn-whatsapp:disabled,
+.btn-secundario:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Animación al aparecer (solo si JavaScript está activo: clase "js" en <html>) */
+.js .revelar {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js .revelar.visible {
+    opacity: 1;
+    transform: none;
+}
+
+.js .revelar.visible:hover {
+    transform: translateY(-4px);
+}
+
+.js form.revelar.visible:hover {
+    transform: none;
+}
+
+/* Botón flotante "volver arriba" */
+.volver-arriba {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--boton-fondo);
+    color: var(--texto-sobre-color);
+    font-size: 1.2rem;
+    box-shadow: var(--sombra-tarjeta);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 1030;
+}
+
+.volver-arriba.mostrar {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+}
+
+/* Quien prefiere menos movimiento: sin animaciones */
+@media (prefers-reduced-motion: reduce) {
+    .js .revelar { opacity: 1; transform: none; transition: none; }
+    .caja-tarjeta, .plato, .volver-arriba, .btn-tema { transition: none; }
+    .estado-local.abierto::before { animation: none; }
+}
+
+/* El texto oculto de la tabla no debe ensanchar la página en el celular */
+.table-responsive {
+    position: relative;
+}

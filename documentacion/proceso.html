@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Proceso de creación – Alex Bufet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  :root { --crema:#FAF6F0; --terracota:#B84A27; --oliva:#3E563B; --oscuro:#2C2420; --suave:#635852; --borde:#E6DDD3; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--oscuro); font-size: 10.5pt; line-height: 1.5; margin: 0; background: #fff; }
+  h1, h2, h3 { font-family: 'Playfair Display', serif; margin: 0 0 8px; }
+  h2 { font-size: 19pt; color: var(--oscuro); border-bottom: 3px solid var(--terracota); padding-bottom: 6px; margin-top: 4px; }
+  h3 { font-size: 12.5pt; color: var(--terracota); margin-top: 14px; }
+  p { margin: 0 0 8px; }
+  .salto { page-break-before: always; }
+  .portada { height: 255mm; background: var(--oscuro); color: #F4EEE6; padding: 34mm 18mm; display: flex; flex-direction: column; justify-content: center; border-radius: 6px; }
+  .portada .chip { color: #E08A3C; letter-spacing: 2px; font-size: 9pt; font-weight: 700; text-transform: uppercase; }
+  .portada h1 { color: #fff; font-size: 34pt; line-height: 1.1; margin: 10px 0 14px; }
+  .portada p { color: #D9CFC4; font-size: 12pt; max-width: 135mm; }
+  .portada .raya { width: 30mm; height: 3px; background: var(--terracota); margin: 18px 0; }
+  .portada .datos { margin-top: 26mm; font-size: 11pt; color: #EFE8DF; }
+  .portada .datos div { margin-bottom: 6px; }
+  .caja { background: var(--crema); border: 1px solid var(--borde); border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+  .etapas { counter-reset: e; list-style: none; padding: 0; margin: 10px 0 0; }
+  .etapas li { position: relative; padding: 8px 10px 8px 46px; border: 1px solid var(--borde); border-radius: 8px; margin-bottom: 7px; page-break-inside: avoid; }
+  .etapas li::before { counter-increment: e; content: counter(e); position: absolute; left: 10px; top: 8px; width: 26px; height: 26px; border-radius: 50%; background: var(--terracota); color: #fff; font-weight: 700; text-align: center; line-height: 26px; font-size: 10pt; }
+  .etapas b { display: block; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.5pt; page-break-inside: avoid; }
+  th { background: var(--terracota); color: #fff; text-align: left; padding: 6px 8px; }
+  td { border-bottom: 1px solid var(--borde); padding: 6px 8px; vertical-align: top; }
+  code, pre { font-family: Consolas, monospace; font-size: 8.8pt; }
+  pre { background: #2C2420; color: #F4EEE6; padding: 10px 12px; border-radius: 8px; white-space: pre-wrap; margin: 6px 0 10px; page-break-inside: avoid; }
+  .colores { display: flex; gap: 8px; margin: 6px 0 10px; }
+  .colores div { flex: 1; border-radius: 6px; padding: 26px 6px 6px; font-size: 8.5pt; color: #fff; font-weight: 600; }
+  .capturas { page-break-inside: avoid; display: flex; gap: 12px; align-items: flex-start; }
+  .col-pc { flex: 1.9; min-width: 0; }
+  .pc { height: 205mm; overflow: hidden; border: 1px solid var(--borde); border-radius: 8px; }
+  .pc img { width: 100%; display: block; }
+  .movil { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .movil img { width: 100%; height: 92mm; object-fit: cover; object-position: top; border: 1px solid var(--borde); border-radius: 14px; display: block; }
+  .pie-img { font-size: 8.5pt; color: var(--suave); text-align: center; margin-top: 3px; }
+  .dos { display: flex; gap: 12px; page-break-inside: avoid; }
+  .bloque { page-break-inside: avoid; }
+  .dos > div { flex: 1; }
+  .ok { color: var(--oliva); font-weight: 700; }
+  .pend { color: var(--terracota); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section class="portada">
+  <div class="chip">Proyecto web · Documentación del proceso</div>
+  <h1>Alex Bufet<br>Proceso de creación de la página web</h1>
+  <div class="raya"></div>
+  <p>Cómo se planificó, diseñó, programó y probó el sitio de un restaurante de comida casera y accesible en Managua, Nicaragua.</p>
+  <div class="datos">
+    <div><b>Estudiante:</b> ______________________________</div>
+    <div><b>Docente:</b> ______________________________</div>
+    <div><b>Fecha:</b> noviembre de 2026</div>
+  </div>
+</section>
+
+<!-- 1. OBJETIVO -->
+<section class="salto">
+  <h2>1. Objetivo del proyecto</h2>
+  <p>Crear una página web sencilla para <b>Alex Bufet</b>, un restaurante de comida casera nicaragüense, donde el cliente pueda ver en un solo lugar <b>qué se sirve, cuánto cuesta, cómo pedir y dónde queda</b>.</p>
+
+  <h3>El problema</h3>
+  <p>Muchos negocios de comida solo publican fotos sueltas en redes sociales, sin menú ni precios claros. El cliente tiene que escribir o llamar para preguntar lo básico.</p>
+
+  <h3>La solución</h3>
+  <div class="caja">Una página de una sola pantalla con desplazamiento (<i>one page</i>), que se ve bien en computadora y en celular, con estaciones de comida, tarifas, registro de pedidos, ubicación, horario y contacto directo por WhatsApp.</div>
+
+  <h3>Público objetivo</h3>
+  <p>Estudiantes, trabajadores y familias que buscan comida casera rica a buen precio.</p>
+
+  <h2 style="margin-top:22px">2. Etapas del proceso</h2>
+  <ol class="etapas">
+    <li><b>Investigación de referentes</b>Se revisaron 5 buffets y directorios de Nicaragua (Buffet Paladar, La Pérgola, Los Continentes, Comida a la Vista y BuscaNi) para ver cómo presentan su menú, precios y horarios.</li>
+    <li><b>Definición del contenido</b>Se decidieron las secciones: portada, 4 estaciones del día, 3 tarifas (Plato Ejecutivo C$ 140, Bufet Libre C$ 220, Bandeja C$ 160/lb), registro de pedidos y ubicación.</li>
+    <li><b>Diseño visual (boceto en Stitch)</b>Se probó cómo se vería en pantalla grande y en teléfono. Se eligió un estilo cálido y casero: colores crema, terracota y verde oliva.</li>
+    <li><b>Estructura con HTML5</b>Se escribió <code>index.html</code> con secciones semánticas: <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;form&gt;</code>, <code>&lt;table&gt;</code> y <code>&lt;footer&gt;</code>.</li>
+    <li><b>Diseño con CSS3</b>Se creó <code>estilos.css</code> con variables de color, tipografías de Google Fonts, tarjetas con bordes suaves y botones.</li>
+    <li><b>Adaptación al celular con Bootstrap 5</b>Se usó la cuadrícula de Bootstrap para que las columnas se reacomoden solas y el menú se convierta en botón ☰ en pantallas pequeñas.</li>
+    <li><b>Interactividad con JavaScript</b>Se programó <code>pedidos.js</code>: el formulario agrega pedidos a la tabla, cuenta el total y los guarda en el navegador.</li>
+    <li><b>Ubicación, SEO y seguridad</b>Se agregó mapa, botón de Waze, horario, descripción para Google y protección del formulario contra inyección de código.</li>
+    <li><b>Pruebas</b>Se revisó en el navegador con Live Server y en vista de celular con las herramientas de desarrollador (F12).</li>
+    <li><b>Ajustes finales</b>Se puso el número real de WhatsApp y se retiró de la página la sección de competencia, que quedó solo como investigación previa.</li>
+    <li><b>Página de menú y redes sociales</b>Se creó una segunda página, <code>menu.html</code>, con un menú más amplio: comida casera, comida rápida y comida de bufet. Ambas páginas terminan con el mismo pie, que tiene Instagram, Facebook, WhatsApp, correo y teléfono.</li>
+  </ol>
+</section>
+
+<!-- 3. DISEÑO -->
+<section style="margin-top:18px">
+  <h2>3. Decisiones de diseño</h2>
+  <h3>Paleta de colores</h3>
+  <div class="colores">
+    <div style="background:#B84A27">Terracota<br>#B84A27</div>
+    <div style="background:#3E563B">Verde oliva<br>#3E563B</div>
+    <div style="background:#2C2420">Texto oscuro<br>#2C2420</div>
+    <div style="background:#FAF6F0;color:#2C2420;border:1px solid #E6DDD3">Fondo crema<br>#FAF6F0</div>
+  </div>
+  <p>Terracota para botones y precios (llama la atención y recuerda al barro y la comida). Verde oliva para WhatsApp (natural, fresco). Crema de fondo para un ambiente cálido y casero, no frío.</p>
+
+  <h3>Tipografías</h3>
+  <table>
+    <tr><th>Uso</th><th>Fuente</th><th>Por qué</th></tr>
+    <tr><td>Títulos</td><td style="font-family:'Playfair Display',serif;font-size:12pt">Playfair Display</td><td>Elegante pero cercana, da carácter de restaurante.</td></tr>
+    <tr><td>Textos</td><td>Plus Jakarta Sans</td><td>Muy legible en pantallas pequeñas.</td></tr>
+  </table>
+
+  <div class="bloque">
+  <h2 style="margin-top:20px">4. Estructura del proyecto</h2>
+  <div class="dos">
+    <div>
+      <h3>Archivos</h3>
+<pre>AlexBufet_web/
+├── index.html    → página de inicio
+├── menu.html     → menú completo
+├── estilos.css   → diseño (ambas)
+└── pedidos.js    → registro</pre>
+    </div>
+    <div>
+      <h3>Secciones de la página</h3>
+      <table>
+        <tr><th>Sección</th><th>Contenido</th></tr>
+        <tr><td>Menú</td><td>Logo, enlaces y botón WhatsApp</td></tr>
+        <tr><td>Portada</td><td>Mensaje principal y foto</td></tr>
+        <tr><td>Estaciones</td><td>4 tarjetas de comida</td></tr>
+        <tr><td>Tarifas</td><td>3 precios claros</td></tr>
+        <tr><td>Pedidos</td><td>Formulario y tabla</td></tr>
+        <tr><td>Ubicación</td><td>Mapa, Waze y horario</td></tr>
+        <tr><td><b>menu.html</b></td><td>Casera, rápida y bufet</td></tr>
+        <tr><td>Pie (ambas)</td><td>Redes sociales y contacto</td></tr>
+      </table>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- 5. CODIGO -->
+<section class="salto">
+  <h2>5. Cómo funciona el código</h2>
+
+  <h3>HTML5: la estructura ("las paredes de la casa")</h3>
+<pre>&lt;section id="tarifas"&gt;
+  &lt;h2&gt;Tarifas Claras&lt;/h2&gt;
+  &lt;div class="caja-tarjeta destacada"&gt;
+    &lt;h3&gt;Bufet Libre&lt;/h3&gt;
+    &lt;div class="precio"&gt;C$ 220&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre>
+  <p>Cada sección tiene un <code>id</code>; el menú enlaza a <code>#tarifas</code>, <code>#registro</code>, etc. para bajar directo a esa parte.</p>
+
+  <h3>CSS3: el diseño ("la pintura y decoración")</h3>
+<pre>:root { --terracota: #B84A27; --fondo-crema: #FAF6F0; }
+.precio { font-size: 2rem; font-weight: 700; color: var(--terracota); }</pre>
+  <p>Los colores se guardan en variables: si se cambia uno, cambia en toda la página.</p>
+
+  <h3>Bootstrap 5: adaptable al celular</h3>
+<pre>&lt;div class="col-md-6 col-lg-3"&gt; ... &lt;/div&gt;</pre>
+  <p>En computadora se ven 4 tarjetas por fila (<code>col-lg-3</code>), en tableta 2 (<code>col-md-6</code>) y en celular 1.</p>
+
+  <h3>JavaScript: registro de pedidos seguro</h3>
+<pre>celda.textContent = texto;   // seguro: muestra el texto tal cual
+localStorage.setItem('alexBufetPedidos', JSON.stringify(pedidos));</pre>
+  <p>Se usa <code>textContent</code> en lugar de <code>innerHTML</code> para que nadie pueda inyectar código malicioso escribiéndolo en el formulario (ataque XSS). Los pedidos se guardan en el navegador para que no se pierdan al recargar.</p>
+</section>
+
+<!-- 6. CAPTURAS -->
+<section class="salto">
+  <h2>6. Resultado: la página funcionando</h2>
+  <div class="capturas">
+    <div class="col-pc">
+      <div class="pc"><img src="../capturas/pc_completa.png" alt="Vista en computadora"></div>
+      <div class="pie-img">Vista en computadora</div>
+    </div>
+    <div class="movil">
+      <img src="../capturas/celular.png" alt="Vista en celular - portada">
+      <div class="pie-img">Celular: portada y menú ☰</div>
+      <img src="../capturas/celular_tarifas.png" alt="Vista en celular - tarifas">
+      <div class="pie-img">Celular: tarifas</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6b. MENU -->
+<section class="salto">
+  <h2>Página de menú completo (menu.html)</h2>
+  <p>Al hacer clic en <b>"Menú Completo"</b> o en <b>"Ver menú completo"</b> desde el inicio, se abre esta segunda página. Tiene tres secciones con fotos y precios en córdobas, y al final el pie de página con las redes sociales y los datos de contacto.</p>
+  <div class="dos" style="align-items:flex-start">
+    <div style="flex:1.6"><div class="pc" style="height:auto"><img src="../capturas/menu_pc.png" alt="Página de menú"></div><div class="pie-img">menu.html en computadora</div></div>
+    <div>
+      <h3 style="margin-top:0">Secciones del menú</h3>
+      <table>
+        <tr><th>Sección</th><th>Ejemplos</th></tr>
+        <tr><td>🍛 Comida casera</td><td>Gallo pinto, vigorón, sopa de res, carne asada, nacatamal, indio viejo</td></tr>
+        <tr><td>🍔 Comida rápida</td><td>Hamburguesas, hot dog, alitas, tacos nicas, quesillo</td></tr>
+        <tr><td>🍽️ Bufet</td><td>Desayuno C$ 180, almuerzo C$ 220, cena C$ 200, fin de semana C$ 280</td></tr>
+      </table>
+      <h3>Pie de página con redes</h3>
+      <p>Íconos de Instagram, Facebook, WhatsApp, correo y teléfono, hechos con <b>Bootstrap Icons</b>. Es el mismo pie en las dos páginas, para que el cliente siempre encuentre cómo contactar.</p>
+      <p>Los enlaces <code>tel:</code> y <code>mailto:</code> abren directamente la llamada o el correo desde el celular.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. HERRAMIENTAS Y CIERRE -->
+<section class="salto">
+  <h2>7. Herramientas utilizadas</h2>
+  <table>
+    <tr><th>Herramienta</th><th>Para qué se usó</th></tr>
+    <tr><td>Stitch</td><td>Bocetos del diseño en computadora y celular.</td></tr>
+    <tr><td>Visual Studio Code</td><td>Escribir y organizar el código.</td></tr>
+    <tr><td>Live Server (extensión)</td><td>Ver los cambios en el navegador al guardar.</td></tr>
+    <tr><td>Bootstrap 5</td><td>Diseño adaptable y menú para celular.</td></tr>
+    <tr><td>Bootstrap Icons</td><td>Íconos de redes sociales y contacto.</td></tr>
+    <tr><td>Google Fonts</td><td>Tipografías Playfair Display y Plus Jakarta Sans.</td></tr>
+    <tr><td>Google Maps y Waze</td><td>Mapa y botón "Cómo llegar".</td></tr>
+    <tr><td>WhatsApp (wa.me)</td><td>Pedidos directos con mensaje ya escrito.</td></tr>
+    <tr><td>Navegador (F12)</td><td>Pruebas en vista de celular.</td></tr>
+    <tr><td>Asistente de IA</td><td>Apoyo para el borrador del contenido, revisión del código y corrección de seguridad.</td></tr>
+  </table>
+
+  <h2 style="margin-top:20px">8. Estado del proyecto</h2>
+  <div class="dos">
+    <div class="caja">
+      <h3 style="margin-top:0">Completado</h3>
+      <p><span class="ok">✔</span> Estructura, diseño y menú adaptable</p>
+      <p><span class="ok">✔</span> Estaciones del día y tarifas</p>
+      <p><span class="ok">✔</span> Registro de pedidos (guardado y seguro)</p>
+      <p><span class="ok">✔</span> WhatsApp, mapa, Waze y horario</p>
+      <p><span class="ok">✔</span> Descripción para buscadores (SEO)</p>
+      <p><span class="ok">✔</span> Página de menú completo (3 tipos de comida)</p>
+      <p><span class="ok">✔</span> Redes sociales y contacto en ambas páginas</p>
+    </div>
+    <div class="caja">
+      <h3 style="margin-top:0">Próximos pasos</h3>
+      <p><span class="pend">➜</span> Fotos reales de los platillos</p>
+      <p><span class="pend">➜</span> Dirección exacta del local</p>
+      <p><span class="pend">➜</span> Enlaces reales de Instagram, Facebook y correo</p>
+      <p><span class="pend">➜</span> Menú QR para las mesas</p>
+      <p><span class="pend">➜</span> Reservas y catering para empresas</p>
+      <p><span class="pend">➜</span> Publicar en internet (GitHub Pages)</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:20px">9. Conclusión</h2>
+  <p>El proyecto permitió aplicar en un caso real las tres capas de una página web: <b>HTML</b> para la estructura, <b>CSS</b> para el diseño y <b>JavaScript</b> para la interacción, junto con <b>Bootstrap</b> para que funcione en cualquier pantalla. El resultado es una página clara, cálida y útil, que ayuda al cliente a decidir rápido qué comer, cuánto pagar y cómo pedir.</p>
+</section>
+
+</body>
+</html>

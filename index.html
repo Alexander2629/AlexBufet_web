@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Bufet | Comida Casera para Todos</title>
+    <!-- SEO local: descripción que muestra Google en los resultados -->
+    <meta name="description" content="Alex Bufet: comida casera nicaragüense en Managua. Bufet libre C$ 220, plato ejecutivo C$ 140 y bandejas por libra. Abierto todos los días de 7 AM a 8 PM.">
+    <!-- Bootstrap 5 para diseño adaptable en PC y celular -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Color de la barra del navegador en el celular y favicon -->
+    <meta name="theme-color" content="#B84A27">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+    <!-- Aplica el modo claro/oscuro antes de pintar la página (evita parpadeo) -->
+    <script>
+        (() => {
+            let tema = null;
+            try { tema = localStorage.getItem('alexBufetTema'); } catch {}
+            tema ??= matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.dataset.bsTheme = tema;
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <!-- Redes sociales: vista previa al compartir el enlace -->
+    <meta property="og:title" content="Alex Bufet | Comida casera en Managua">
+    <meta property="og:description" content="Bufet libre C$ 220, plato ejecutivo C$ 140 y bandejas por libra. Abierto todos los días de 7 AM a 8 PM.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:type" content="restaurant.restaurant">
+    <!-- Datos estructurados para Google (schema.org/Restaurant) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Alex Bufet",
+        "servesCuisine": "Comida casera nicaragüense",
+        "priceRange": "C$ 140 - C$ 280",
+        "telephone": "+505 5741 9140",
+        "address": { "@type": "PostalAddress", "addressLocality": "Managua", "addressCountry": "NI" },
+        "openingHours": ["Mo-Su 07:00-10:00", "Mo-Su 11:30-15:00", "Mo-Su 17:00-20:00"]
+    }
+    </script>
+    <!-- Estilos propios de Alex Bufet -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#menuPrincipal" data-bs-root-margin="0px 0px -55%" tabindex="0">
+
+    <!-- Enlace para saltar al contenido (accesibilidad con teclado) -->
+    <a href="#contenido" class="saltar-contenido">Saltar al contenido</a>
+
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand logo" href="#inicio">🍲 Alex <span>Bufet</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#estaciones">Estaciones</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="menu.html">Menú Completo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tarifas">Tarifas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#registro">Pedidos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ubicacion">Ubicación</a></li>
+                </ul>
+                <!-- Número de prueba: cambiar 50557419140 por el número real del negocio -->
+                <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                    <button type="button" class="btn-tema" data-cambiar-tema aria-label="Cambiar a modo oscuro"><i class="bi bi-moon-stars-fill"></i></button>
+                    <a href="https://wa.me/50557419140?text=Hola%20Alex%20Bufet,%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="btn-whatsapp">
+                        <i class="bi bi-whatsapp"></i> Pedir por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Portada -->
+    <main id="contenido">
+    <section id="inicio" class="py-5 portada">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <span class="etiqueta-suave">Sazón casera • Precios accesibles</span>
+                        <span class="estado-local" data-estado-local aria-live="polite">Horario: 7:00 AM – 8:00 PM</span>
+                    </div>
+                    <h1 class="display-5 fw-bold mt-2 mb-3">Comida casera rica y accesible para todos</h1>
+                    <p class="lead texto-suave mb-4">
+                        En <strong>Alex Bufet</strong> preparamos platillos frescos todos los días con un ambiente familiar, porciones generosas y precios pensados para estudiantes, trabajadores y familias.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="menu.html" class="btn-principal">Ver menú completo</a>
+                        <a href="#registro" class="btn-secundario">Registrar pedido</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" class="img-fluid rounded-4 shadow foto-portada" alt="Platillos caseros de Alex Bufet" width="800" height="1000" fetchpriority="high">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estaciones de comida -->
+    <section id="estaciones" class="py-5 bg-body">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2>Estaciones del Día</h2>
+                <p class="texto-suave">Variedad de comida casera servida fresca cada jornada</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="caja-tarjeta h-100 revelar">
+                        <h3>Carnes y Guisos</h3>
+                        <p class="texto-suave mb-0">Pollo en salsa criolla, carne asada, cerdo adobado y albóndigas caseras.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="caja-tarjeta h-100 revelar">
+                        <h3>Arroces y Bastimentos</h3>
+                        <p class="texto-suave mb-0">Gallo pinto recién hecho, arroz blanco, tajadas, maduro y tortillas.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="caja-tarjeta h-100 revelar">
+                        <h3>Ensaladas Frescas</h3>
+                        <p class="texto-suave mb-0">Ensalada rusa, repollo con tomate, pico de gallo y vegetales frescos.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="caja-tarjeta h-100 revelar">
+                        <h3>Postres y Frescos</h3>
+                        <p class="texto-suave mb-0">Tres leches, arroz con leche y refrescos naturales del día.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarifas -->
+    <section id="tarifas" class="py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2>Tarifas Claras</h2>
+                <p class="texto-suave">Opciones económicas para comer en el local o llevar</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="caja-tarjeta text-center h-100 revelar">
+                        <h3>Plato Ejecutivo</h3>
+                        <div class="precio">C$ 140</div>
+                        <p class="texto-suave mb-0">Proteína, dos acompañamientos, ensalada, tortilla y fresco.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="caja-tarjeta destacada text-center h-100 revelar">
+                        <span class="insignia-popular">Más pedido</span>
+                        <h3>Bufet Libre</h3>
+                        <div class="precio">C$ 220</div>
+                        <p class="texto-suave mb-0">Come todo lo que gustes en nuestras estaciones, más postre y fresco.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="caja-tarjeta text-center h-100 revelar">
+                        <h3>Bandeja por Peso</h3>
+                        <div class="precio">C$ 160 / lb</div>
+                        <p class="texto-suave mb-0">Arma tu bandeja para llevar a casa u oficina y paga por libra.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registro sencillo de clientes y pedidos -->
+    <section id="registro" class="py-5 bg-body">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2>Registro de Pedidos y Clientes</h2>
+                <p class="texto-suave">Permite llevar control rápido de pedidos para mejorar la atención</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <form id="formPedido" class="caja-tarjeta revelar" novalidate>
+                        <div class="mb-3">
+                            <label for="nombreCliente" class="form-label fw-semibold">Nombre del cliente</label>
+                            <input type="text" id="nombreCliente" name="nombre" class="form-control" placeholder="Ej. Sofía Martínez" maxlength="60" autocomplete="name" required>
+                            <div class="invalid-feedback">Escribe el nombre del cliente.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="tipoServicio" class="form-label fw-semibold">Tipo de servicio</label>
+                            <select id="tipoServicio" name="servicio" class="form-select">
+                                <option value="ejecutivo">Plato Ejecutivo (C$ 140)</option>
+                                <option value="bufet">Bufet Libre (C$ 220)</option>
+                                <option value="bandeja">Bandeja por Peso (C$ 160/lb)</option>
+                            </select>
+                        </div>
+                        <div class="row g-3 mb-3 align-items-end">
+                            <div class="col-6">
+                                <label for="cantidadPedido" class="form-label fw-semibold" id="unidadCantidad">Platos</label>
+                                <input type="number" id="cantidadPedido" name="cantidad" class="form-control" value="1" min="1" max="20" step="1" required>
+                                <div class="invalid-feedback">Entre 1 y 20.</div>
+                            </div>
+                            <div class="col-6 text-end">
+                                <span class="d-block small texto-suave">Subtotal</span>
+                                <output id="subtotalPedido" class="precio-chico" for="tipoServicio cantidadPedido">C$ 140</output>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="detallePedido" class="form-label fw-semibold">Detalle o preferencia</label>
+                            <input type="text" id="detallePedido" name="detalle" class="form-control" placeholder="Ej. Para llevar al mediodía" maxlength="100">
+                        </div>
+                        <button type="submit" class="btn-principal w-100 border-0"><i class="bi bi-plus-circle"></i> Agregar al registro</button>
+                    </form>
+                </div>
+                <div class="col-lg-7">
+                    <div class="caja-tarjeta h-100 revelar">
+                        <div class="d-flex justify-content-between align-items-center mb-3 gap-2 flex-wrap">
+                            <h3 class="mb-0">Pedidos Registrados</h3>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-success" id="totalPedidos">0 pedidos</span>
+                                <button type="button" id="borrarPedidos" class="btn-secundario py-1 px-2 small">Borrar todo</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Cliente</th>
+                                        <th>Servicio</th>
+                                        <th class="d-none d-sm-table-cell">Detalle</th>
+                                        <th class="text-end">Total</th>
+                                        <th><span class="visually-hidden">Borrar</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="listaPedidos"></tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3"><span class="small texto-suave" id="resumenServicios">Sin pedidos</span></td>
+                                        <td class="text-end"><strong class="precio-chico" id="totalGeneral">C$ 0</strong></td>
+                                        <td></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        <button type="button" id="enviarWhatsApp" class="btn-whatsapp w-100 border-0 mt-3"><i class="bi bi-whatsapp"></i> Enviar resumen por WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación y horarios -->
+    <section id="ubicacion" class="py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2>Ubicación y Horarios</h2>
+                <p class="texto-suave">Visítanos o pide para llevar</p>
+            </div>
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-7">
+                    <!-- Cambiar "Managua, Nicaragua" por la dirección real del local -->
+                    <iframe class="mapa" src="https://www.google.com/maps?q=Managua,Nicaragua&output=embed" title="Mapa de Alex Bufet"></iframe>
+                </div>
+                <div class="col-lg-5">
+                    <div class="caja-tarjeta h-100 revelar">
+                        <h3>Horario de atención</h3>
+                        <ul class="lista-horario">
+                            <li data-turno="Desayuno"><span>Desayuno</span><strong>7:00 – 10:00 AM</strong></li>
+                            <li data-turno="Almuerzo"><span>Almuerzo</span><strong>11:30 AM – 3:00 PM</strong></li>
+                            <li data-turno="Cena"><span>Cena</span><strong>5:00 – 8:00 PM</strong></li>
+                            <li><span>Días</span><strong>Lunes a Domingo</strong></li>
+                        </ul>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="https://waze.com/ul?q=Managua%20Nicaragua&navigate=yes" target="_blank" rel="noopener" class="btn-principal">Cómo llegar con Waze</a>
+                            <a href="https://wa.me/50557419140" target="_blank" rel="noopener" class="btn-whatsapp">WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Pie de página con redes sociales y contacto -->
+    <footer class="pie-pagina pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4 text-center text-md-start">
+                <div class="col-md-4">
+                    <p class="logo-pie mb-1">🍲 Alex <span>Bufet</span></p>
+                    <p class="mb-0">Sabor casero y precios accesibles todos los días.</p>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="titulo-pie">Contacto</h4>
+                    <ul class="lista-contacto">
+                        <li><i class="bi bi-telephone-fill"></i> <a href="tel:+50557419140">+505 5741 9140</a></li>
+                        <li><i class="bi bi-envelope-fill"></i> <a href="mailto:alexanderurielramirezwilliams@gmail.com">alexanderurielramirezwilliams@gmail.com</a></li>
+                        <li><i class="bi bi-geo-alt-fill"></i> Managua, Nicaragua</li>
+                        <li><i class="bi bi-clock-fill"></i> Lunes a Domingo, 7:00 AM – 8:00 PM</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="titulo-pie">Síguenos</h4>
+                    <div class="redes justify-content-center justify-content-md-start">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://wa.me/50557419140" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                        <a href="mailto:alexanderurielramirezwilliams@gmail.com" aria-label="Correo electrónico"><i class="bi bi-envelope"></i></a>
+                        <a href="tel:+50557419140" aria-label="Teléfono"><i class="bi bi-telephone"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="linea-pie">
+            <p class="text-center small mb-0">© <span data-anio>2026</span> Alex Bufet • Managua, Nicaragua</p>
+        </div>
+    </footer>
+
+    <!-- Botón para volver arriba -->
+    <button type="button" id="volverArriba" class="volver-arriba" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="sitio.js" defer></script>
+    <script src="pedidos.js" defer></script>
+</body>
+</html>
